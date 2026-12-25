@@ -6,11 +6,11 @@ liaison** et **Autorisations**, en **DOCX** et en **PDF**.
 
 ## Utilisation
 
-1. Placer `GenerateurFiches.exe` dans un dossier qui contient le sous-dossier `Template` :
+1. Copier le dossier `dist` produit par `build_exe.bat` : il contient tout le nécessaire.
    ```
-   MonDossier/
+   dist/
    ├── GenerateurFiches.exe
-   ├── mapping.json          (configuration, créée automatiquement si absente)
+   ├── mapping.json          (configuration ; recréée par l'exe si elle est supprimée)
    └── Template/
        ├── TEMPLATE - Fiche d_inscription.docx
        ├── TEMPLATE - Fiche sanitaire de liaison.docx
@@ -90,8 +90,11 @@ Les templates peuvent être modifiés sans recompiler (texte, mise en page) tant
 python -m pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest tests          :: tests (données fictives uniquement)
 python main.py                  :: lancer l'application sans compiler
-build_exe.bat                   :: construire dist\GenerateurFiches.exe
+build_exe.bat                   :: construire dist\ (exe + mapping.json + Template\)
 ```
+
+`build_exe.bat` remplace `dist\mapping.json` et `dist\Template` à chaque construction (les
+documents déjà générés dans `dist\Documents` sont conservés) : modifiez les versions du projet.
 
 | Fichier | Rôle |
 |---|---|

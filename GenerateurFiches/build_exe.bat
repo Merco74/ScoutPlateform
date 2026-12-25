@@ -17,15 +17,29 @@ echo Lancement des tests ...
 ".venv\Scripts\python.exe" -m pytest tests -q || goto :error
 
 echo Construction de l'executable ...
-REM mapping.json est embarque comme configuration par defaut : l'exe le recopie a cote de lui
-REM au premier lancement s'il est absent, puis c'est cette copie (modifiable) qui est utilisee.
+REM mapping.json est aussi embarque dans l'exe : il le recree a cote de lui s'il a ete supprime.
 ".venv\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onefile --windowed ^
     --add-data "mapping.json;." --name GenerateurFiches main.py || goto :error
 
+echo Copie de la configuration et des templates dans dist ...
+copy /Y "mapping.json" "dist\mapping.json" >nul || goto :error
+REM dist\Template est remplace entierement : un template renomme ou supprime dans le projet
+REM ne doit pas y subsister (chaque .docx du dossier produit un document). dist\Documents est conserve.
+if exist "dist\Template" rmdir /S /Q "dist\Template"
+if exist "dist\Template" (
+    echo Impossible de remplacer dist\Template : un template est peut-etre ouvert dans Word.
+    goto :error
+)
+xcopy "Template\*.docx" "dist\Template\" /I /Q /Y >nul || goto :error
+
 echo.
-echo EXE cree : dist\GenerateurFiches.exe
-echo Copiez-le a cote du dossier "Template" (les documents seront crees dans "Documents").
-echo La configuration modifiable mapping.json sera creee a cote de l'exe si elle est absente.
+echo Dossier pret a l'emploi : dist\
+echo     GenerateurFiches.exe
+echo     mapping.json      (configuration modifiable)
+echo     Template\         (modeles des documents)
+echo Les documents seront crees dans dist\Documents. Copiez tout le dossier dist pour l'installer ailleurs.
+echo Attention : dist\mapping.json et dist\Template sont remplaces a chaque construction,
+echo modifiez les versions du projet pour que vos changements soient conserves.
 exit /b 0
 
 :error
