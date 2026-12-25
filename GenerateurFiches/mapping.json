@@ -1,0 +1,257 @@
+{
+  "_lisez_moi": [
+    "Configuration du générateur de fiches. Modifiable sans recompiler : enregistrez puis relancez la génération.",
+    "Les clés qui commencent par « _ » sont des commentaires, ignorées par l'application.",
+    "En-têtes Excel : comparés sans tenir compte des espaces multiples, des apostrophes (’ ou ') ni de l'année scolaire (« 2026/27 »). Un en-tête est trouvé s'il est identique au texte indiqué, ou s'il est le SEUL à commencer par ce texte (pratique pour les très longs libellés). null = colonne absente du formulaire.",
+    "Mots-clés et libellés : comparés en minuscules, sans accents.",
+    "« motif » : expression régulière Python appliquée au texte en minuscules sans accents.",
+    "Noms de champs (vo_..., vr_..., mal_..., all_..., auth_..., autre_club, traitement, sexe) : identifiants internes reliant les réponses du formulaire aux cases des templates."
+  ],
+
+  "colonnes_communes": {
+    "horodateur": "Horodateur",
+    "email_formulaire": "Adresse e-mail",
+    "branche": "L'inscription concerne une personne",
+    "majeur_absent": "L'inscrit aux activités pour l'année scolaire 2026/27 2"
+  },
+
+  "_classification": "Mots-clés recherchés dans la colonne « branche » pour reconnaître le parcours, et dans « majeur_absent » pour distinguer majeur / mineur.",
+  "classification": {
+    "louveteaux": "louveteau",
+    "absent_au_camp": "absent",
+    "present_au_camp": "présent",
+    "majeur": "majeur"
+  },
+
+  "_colonnes_camp": "Parcours « présent au camp d'été » : ces personnes sont ignorées et listées dans le rapport. Première colonne remplie retenue.",
+  "colonnes_camp": {
+    "nom": ["Nom et prénom de l'inscrit", "Nom et prénom de l'inscrit 2"],
+    "troupe": ["L'inscription concerne la troupe des", "L'inscription concerne la troupe des 2"]
+  },
+
+  "_parcours": "section = sous-dossier de Documents (null = valeur de la colonne « troupe ») ; mineur = true si « Je soussigné » doit être le représentant légal.",
+  "parcours": {
+    "absent_mineur": {
+      "section": null,
+      "mineur": true,
+      "colonnes": {
+        "troupe": "L'inscription concerne la troupe des 3",
+        "email_responsable": "Adresse email du responsable légal de l'inscrit 2",
+        "email_inscrit": "Adresse mail de l'inscrit",
+        "nom": "Nom et prénom de l'inscrit 3",
+        "date_naissance": "Date de naissance",
+        "adresse": "Adresse complète de l'inscrit",
+        "telephone": "Téléphone de l'inscrit",
+        "club": "Si l'inscrit(e) est membre d'un club sportif au sein de l'association, cochez",
+        "urgence1_nom": "Nom et prénom d'un représentant légal de l'inscrit (à contacter en cas d'urgence pendant les activités)",
+        "urgence1_tel": "Téléphone portable du représentant légal",
+        "urgence2_nom": "Nom et prénom d'une 2nde personne à contacter en cas d'urgence pendant les activités",
+        "urgence2_tel": "Téléphone de cette 2nde personne",
+        "vaccins_obligatoires": "Les vaccins obligatoires",
+        "rappel_obligatoires": "Date des derniers rappels pour les vaccins obligatoires",
+        "vaccins_recommandes": "Les vaccins recommandés",
+        "rappel_recommandes": "Dates des derniers rappels pour les vaccins recommandés. Si vous avez répondu autres à la question précédente, merci de préciser avec date des vaccins",
+        "taille_poids": "Taille et poids de l'inscrit",
+        "traitement": "Traitement médical suivi au moment de l'inscription (ordonnance à fournir ultérieurement le cas échéant)",
+        "maladies": "L'inscrit a déjà eu les maladies suivantes",
+        "allergies": "L'inscrit présente-t-il des allergies ?",
+        "allergie_precision": "Si l'inscrit présente une/des allergie(s), préciser la cause et la conduite à tenir (si automédication, le préciser)",
+        "difficultes_sante": "Indiquez ci-après les difficultés de santé (maladie, accident, crises convulsives, hospitalisation, opération, rééducation) en précisant les dates et les précautions à prendre.",
+        "elements_portes": "L'inscrit porte-t-il des lentilles, des lunettes, des prothèses auditives, des prothèses dentaires, etc…Précisez.",
+        "comportement": "Détaillez si nécessaire les particularités de l'inscrit relatives à son comportement (ex : trouble de l'attention avec ou sans hyperactivité, sommeil, dyspraxie, vertige, …) et les bonnes pratiques à adopter pour mieux les prendre en charge.",
+        "medecin": "Nom et téléphone du médecin traitant",
+        "num_secu": "Numéro de sécurité sociale de l'inscrit ou de la personne à laquelle il est rattaché",
+        "droit_image": "Accorde aux Scouts/Guides/Louveteaux de Cluses l'autorisation d'effectuer",
+        "transport": "Autorise mon enfant à effectuer des trajets dans le cadre des activités Scouts/Guides/Louveteaux"
+      }
+    },
+    "absent_majeur": {
+      "section": "Encadrants",
+      "mineur": false,
+      "colonnes": {
+        "troupe": null,
+        "email_responsable": null,
+        "email_inscrit": "Adresse email de l'inscrit 2",
+        "nom": "Nom et prénom de l'inscrit 4",
+        "date_naissance": "Date de naissance 2",
+        "adresse": "Adresse complète de l'inscrit 2",
+        "telephone": "Téléphone de l'inscrit 2",
+        "club": "Si l'inscrit(e) est membre d'un club sportif au sein de l'association, cochez 2",
+        "urgence1_nom": "Nom et prénom d'une personne à contacter en cas d'urgence pendant les activités",
+        "urgence1_tel": "Téléphone portable de cette personne",
+        "urgence2_nom": "Nom et prénom d'une 2nde personne à contacter en cas d'urgence pendant les activités 2",
+        "urgence2_tel": "Téléphone de cette 2nde personne 2",
+        "vaccins_obligatoires": "Les vaccins obligatoires 2",
+        "rappel_obligatoires": "Date des derniers rappels pour les vaccins obligatoires 2",
+        "vaccins_recommandes": "Les vaccins recommandés 2",
+        "rappel_recommandes": "Dates des derniers rappels pour les vaccins recommandés. Si vous avez répondu autres à la question précédente, merci de préciser avec date des vaccins 2",
+        "taille_poids": "Taille et poids de l'inscrit 2",
+        "traitement": "Traitement médical suivi pendant au moment de l'inscription (ordonnance à fournir ultérieurement le cas échéant)",
+        "maladies": "L'inscrit a déjà eu les maladies suivantes 2",
+        "allergies": "L'inscrit présente-t-il des allergies ? 2",
+        "allergie_precision": "Si l'inscrit présente une/des allergie(s), préciser la cause et la conduite à tenir (si automédication, le préciser) 2",
+        "difficultes_sante": "Indiquez ci-après les difficultés de santé (maladie, accident, crises convulsives, hospitalisation, opération, rééducation) en précisant les dates et les précautions à prendre. 2",
+        "elements_portes": "L'inscrit porte-t-il des lentilles, des lunettes, des prothèses auditives, des prothèses dentaires, etc…Précisez. 2",
+        "comportement": "Détaillez les particularités de l'inscrit(e) relatives à son comportement",
+        "medecin": "Nom et téléphone du médecin traitant 2",
+        "num_secu": "Numéro de sécurité sociale de l'inscrit",
+        "droit_image": "Accorde aux Scouts de Cluses et aux Guides de Cluses l'autorisation d'effectuer",
+        "transport": "Je consens à effectuer des trajets dans le cadre des activités des Scouts"
+      }
+    },
+    "louveteaux": {
+      "section": "Louveteaux",
+      "mineur": true,
+      "colonnes": {
+        "troupe": null,
+        "email_responsable": "Adresse email du responsable légal de l'inscrit 3",
+        "email_inscrit": "Adresse mail de l'inscrit 2",
+        "nom": "Nom et prénom de l'inscrit 5",
+        "date_naissance": "Date de naissance 3",
+        "adresse": "Adresse complète de l'inscrit 3",
+        "telephone": "Téléphone de l'inscrit 3",
+        "club": "Si l'inscrit(e) est membre d'un club sportif au sein de l'association, cochez 3",
+        "urgence1_nom": "Nom et prénom d'un représentant légal de l'inscrit (à contacter en cas d'urgence pendant les activités) 2",
+        "urgence1_tel": "Téléphone portable du représentant légal 2",
+        "urgence2_nom": "Nom et prénom d'une 2nde personne à contacter en cas d'urgence pendant les activités 3",
+        "urgence2_tel": "Téléphone de cette 2nde personne 3",
+        "vaccins_obligatoires": "Les vaccins obligatoires 3",
+        "rappel_obligatoires": "Date des derniers rappels pour les vaccins obligatoires 3",
+        "vaccins_recommandes": "Les vaccins recommandés 3",
+        "rappel_recommandes": "Dates des derniers rappels pour les vaccins recommandés. Si vous avez répondu autres à la question précédente, merci de préciser avec date des vaccins 3",
+        "taille_poids": "Taille et poids de l'inscrit 3",
+        "traitement": "Traitement médical suivi au moment de l'inscription (ordonnance à fournir ultérieurement le cas échéant) 2",
+        "maladies": "L'inscrit a déjà eu les maladies suivantes 3",
+        "allergies": "L'inscrit présente-t-il des allergies ? 3",
+        "allergie_precision": "Si l'inscrit présente une/des allergie(s), préciser la cause et la conduite à tenir (si automédication, le préciser) 3",
+        "difficultes_sante": "Indiquez ci-après les difficultés de santé (maladie, accident, crises convulsives, hospitalisation, opération, rééducation) en précisant les dates et les précautions à prendre. 3",
+        "elements_portes": "L'inscrit porte-t-il des lentilles, des lunettes, des prothèses auditives, des prothèses dentaires, etc…Précisez. 3",
+        "comportement": "Détaillez si nécessaire les particularités de l'inscrit relatives à son comportement (ex : trouble de l'attention avec ou sans hyperactivité, sommeil, dyspraxie, vertige, …) et les bonnes pratiques à adopter pour mieux les prendre en charge. 2",
+        "medecin": "Nom et téléphone du médecin traitant 3",
+        "num_secu": "Numéro de sécurité sociale de la personne à laquelle est rattaché l'inscrit",
+        "droit_image": "Accorde aux Louveteaux de Cluses l'autorisation d'effectuer",
+        "transport": "Autorise mon enfant à effectuer des trajets dans le cadre des activités Louveteaux"
+      }
+    }
+  },
+
+  "section_par_defaut": "Scouts et Guides",
+
+  "_choix_multiples": "Réponses à cases multiples du formulaire (options séparées par des virgules). Pour chaque champ, la case est cochée si une option contient l'un des mots-clés.",
+  "choix_multiples": {
+    "vaccins_obligatoires": {
+      "vo_diphterie": ["diphtérie"],
+      "vo_tetanos": ["tétanos"],
+      "vo_polio": ["poliomyélite"],
+      "vo_dtpolio": ["dt polio"],
+      "vo_tetracoq": ["tétracoq", "trétacoq"]
+    },
+    "vaccins_recommandes": {
+      "vr_hepatite_b": ["hépatite"],
+      "vr_ror": ["rubéole", "ror"],
+      "vr_coqueluche": ["coqueluche"],
+      "vr_bcg": ["bcg"],
+      "vr_autres": ["autre"]
+    },
+    "maladies": {
+      "mal_rubeole": ["rubéole"],
+      "mal_varicelle": ["varicelle"],
+      "mal_coqueluche": ["coqueluche"],
+      "mal_scarlatine": ["scarlatine"],
+      "mal_angine": ["angine"],
+      "mal_otite": ["otite"],
+      "mal_rougeole": ["rougeole"],
+      "mal_oreillons": ["oreillons"],
+      "mal_rhumatisme": ["rhumatisme"]
+    },
+    "allergies": {
+      "all_asthme": ["asthme"],
+      "all_medicamenteuse": ["médicament"],
+      "all_alimentaire": ["alimentaire"],
+      "all_autre": ["autre"]
+    }
+  },
+
+  "_vaccins_recommandes": "Découpage du texte libre des dates de rappel par vaccin. ordre = ordre des lignes (repli : tout le texte sur la 1re ligne cochée) ; champ_autres = ligne qui reçoit les vaccins non listés.",
+  "vaccins_recommandes": {
+    "ordre": ["vr_hepatite_b", "vr_ror", "vr_coqueluche", "vr_bcg", "vr_autres"],
+    "champ_autres": "vr_autres",
+    "motifs_dates": {
+      "vr_hepatite_b": "hepatite(?:\\s*b)?|\\bhep\\b",
+      "vr_ror": "\\bror\\b|rubeole|rougeole|oreillons",
+      "vr_coqueluche": "coqueluche",
+      "vr_bcg": "\\bbcg\\b",
+      "vr_autres": "\\bautres?\\b"
+    }
+  },
+
+  "templates": {
+    "prefixe_fichier": "TEMPLATE - ",
+
+    "_marqueurs_section": "Paragraphes SANS champ {…} qui ouvrent une rubrique du template. Ils distinguent les cases au libellé identique (ex. « Coqueluche » vaccin / maladie).",
+    "marqueurs_section": [
+      {"section": "vaccins_obligatoires", "motif": "^obligatoires"},
+      {"section": "vaccins_recommandes", "motif": "^recommandes"},
+      {"section": "maladies", "motif": "maladies suivantes"},
+      {"section": "allergies", "motif": "presente-t-il/elle des allergies"},
+      {"section": "hospitalisation", "motif": "^hospitalisation$"},
+      {"section": "intervention", "motif": "^intervention chirurgicale$"},
+      {"section": "droit_image", "motif": "^droit a l'image"},
+      {"section": "transport", "motif": "^transport$"},
+      {"section": "contacts", "motif": "^contacts d'urgence"}
+    ],
+
+    "_cases_a_cocher": "Case unique « {OUI / NON} libellé » : dans la rubrique « section », si le libellé qui suit la case commence par « libelle » (vide = toute case de la rubrique), elle est cochée selon « champ ». Les règles sont testées dans l'ordre.",
+    "cases_a_cocher": [
+      {"section": "vaccins_obligatoires", "libelle": "diphtérie", "champ": "vo_diphterie"},
+      {"section": "vaccins_obligatoires", "libelle": "tétanos", "champ": "vo_tetanos"},
+      {"section": "vaccins_obligatoires", "libelle": "poliomyélite", "champ": "vo_polio"},
+      {"section": "vaccins_obligatoires", "libelle": "dt polio", "champ": "vo_dtpolio"},
+      {"section": "vaccins_obligatoires", "libelle": "tétracoq", "champ": "vo_tetracoq"},
+      {"section": "vaccins_recommandes", "libelle": "hépatite", "champ": "vr_hepatite_b"},
+      {"section": "vaccins_recommandes", "libelle": "rubéole", "champ": "vr_ror"},
+      {"section": "vaccins_recommandes", "libelle": "coqueluche", "champ": "vr_coqueluche"},
+      {"section": "vaccins_recommandes", "libelle": "bcg", "champ": "vr_bcg"},
+      {"section": "vaccins_recommandes", "libelle": "autre", "champ": "vr_autres"},
+      {"section": "maladies", "libelle": "rubéole", "champ": "mal_rubeole"},
+      {"section": "maladies", "libelle": "varicelle", "champ": "mal_varicelle"},
+      {"section": "maladies", "libelle": "coqueluche", "champ": "mal_coqueluche"},
+      {"section": "maladies", "libelle": "scarlatine", "champ": "mal_scarlatine"},
+      {"section": "maladies", "libelle": "angine", "champ": "mal_angine"},
+      {"section": "maladies", "libelle": "otite", "champ": "mal_otite"},
+      {"section": "maladies", "libelle": "rougeole", "champ": "mal_rougeole"},
+      {"section": "maladies", "libelle": "oreillons", "champ": "mal_oreillons"},
+      {"section": "maladies", "libelle": "rhumatisme", "champ": "mal_rhumatisme"},
+      {"section": "allergies", "libelle": "asthme", "champ": "all_asthme"},
+      {"section": "allergies", "libelle": "médicament", "champ": "all_medicamenteuse"},
+      {"section": "allergies", "libelle": "alimentaire", "champ": "all_alimentaire"},
+      {"section": "allergies", "libelle": "autre", "champ": "all_autre"},
+      {"section": "hospitalisation", "libelle": "", "champ": "auth_hospitalisation"},
+      {"section": "intervention", "libelle": "", "champ": "auth_intervention"},
+      {"section": "droit_image", "libelle": "", "champ": "auth_image"},
+      {"section": "transport", "libelle": "", "champ": "auth_transport"}
+    ],
+
+    "_questions_deux_options": "« question ? {OUI / NON} » (champ en fin de paragraphe) : si la question contient « mot_cle », 1re option cochée si le champ est vrai, 2e s'il est faux, aucune s'il est inconnu.",
+    "questions_deux_options": [
+      {"mot_cle": "autre club", "champ": "autre_club"},
+      {"mot_cle": "traitement médical", "champ": "traitement"},
+      {"mot_cle": "sexe", "champ": "sexe"}
+    ],
+
+    "libelles_options": {"OUI": "Oui", "NON": "Non", "MASCULIN": "Masculin", "FEMININ": "Féminin"},
+
+    "_sections_date_vaccins_obligatoires": "Rubriques où {DATE_RAPPEL} reçoit la date de rappel des vaccins obligatoires (ailleurs : date du vaccin recommandé nommé avant le champ).",
+    "sections_date_vaccins_obligatoires": ["vaccins_obligatoires"],
+
+    "_champs_contextuels": "Un champ prend une autre valeur si un autre champ est présent dans le même paragraphe.",
+    "champs_contextuels": {
+      "TEL_URGENCE": [{"si_present": "NOM_PRENOM_URGENCE_2", "valeur": "TEL_URGENCE_2"}]
+    },
+
+    "case_cochee": "☒",
+    "case_vide": "☐",
+    "_police_cases": "Police des cases à cocher si le template n'en précise aucune.",
+    "police_cases": "Segoe UI Symbol"
+  }
+}

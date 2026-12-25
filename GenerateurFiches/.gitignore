@@ -1,0 +1,12 @@
+# Environnement et artefacts de build
+.venv/
+build/
+dist/
+*.spec
+__pycache__/
+.pytest_cache/
+
+# Données personnelles : réponses au formulaire et documents générés
+*.xlsx
+Documents/
+Exemple*/
